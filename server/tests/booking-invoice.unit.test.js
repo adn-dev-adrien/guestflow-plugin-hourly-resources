@@ -4,8 +4,10 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { seed, book, card, clientOf } = require('./standaloneBookingFixture');
 const { createInvoicing } = require('../invoicing');
-const { todayIso: todayInParis } = require('../../../shared/localDate');
 const { FAR_YEAR: Y } = require('../../../tests/farYearFixture');
+
+// The booking's payment day is the one in Paris, whatever the machine's time zone.
+const todayInParis = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date());
 
 function fakeIssuer(over = {}) {
   const calls = [];
