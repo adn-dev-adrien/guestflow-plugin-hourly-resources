@@ -13,14 +13,14 @@ const CHANNEL_LABELS = Object.freeze({ site: 'Site', 'mon-bain': 'Mon bain' });
 
 // The money of a session: its sale document's figures when it has one, else its own price and payment. A free session says nothing.
 function moneyOf(booking) {
-  const { toCents, fromCents, frenchEuros } = sdk.coreModule('money');
+  const { toCents, fromCentsRounded, frenchEuros } = sdk.coreModule('money');
   const total = booking.visit ? booking.visit.totalCents : toCents(booking.totalPrice);
   if (!(total > 0)) return {};
   const remaining = booking.visit ? booking.visit.remainingCents : (booking.paid ? 0 : total);
   let status = { tone: 'warning', label: 'À payer' };
   if (remaining <= 0) status = { tone: 'success', label: 'Payé' };
-  else if (remaining < total) status = { tone: 'info', label: `Reste ${frenchEuros(fromCents(remaining))}` };
-  return { amountLabel: frenchEuros(fromCents(total)), status };
+  else if (remaining < total) status = { tone: 'info', label: `Reste ${frenchEuros(fromCentsRounded(remaining))}` };
+  return { amountLabel: frenchEuros(fromCentsRounded(total)), status };
 }
 
 function createNewBookings(db, { bookingOf = () => null } = {}) {
