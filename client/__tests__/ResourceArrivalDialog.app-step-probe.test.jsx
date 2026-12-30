@@ -6,7 +6,6 @@ import { vi } from 'vitest';
 import ResourceArrivalDialog from '../ResourceArrivalDialog';
 import { reservationsApi } from '../../../services/reservationsApi';
 import DialogProvider from '../../../components/DialogProvider';
-import guestAppApi from '../../guest-app/guestAppApi';
 import { lacksPlugins } from '../../sdk/testing';
 import { visitPayload, fakeQuote, stepTitle } from './arrivalVisitFixtures';
 
@@ -25,9 +24,8 @@ vi.mock('../../../services/reservationsApi', () => ({
     updateResourceBooking: vi.fn(),
   },
 }));
-vi.mock('../../guest-app/guestAppApi', () => ({
-  default: { getBathLink: vi.fn(), regenerateBathLink: vi.fn(), sendBathLink: vi.fn() },
-}));
+const guestAppApi = vi.hoisted(() => ({ getBathLink: vi.fn(), regenerateBathLink: vi.fn(), sendBathLink: vi.fn() }));
+vi.mock('../../guest-app/guestAppApi', () => ({ default: guestAppApi }));
 vi.mock('../../../hooks/usePostalCodeCities', () => ({ default: () => [] }));
 
 const LINK = { url: 'https://bain.example.test/b/AAAAAAAAAAAAAAAAAAAAAA', qrDataUri: 'data:image/png;base64,AAAA', email: 'claire@example.test' };
