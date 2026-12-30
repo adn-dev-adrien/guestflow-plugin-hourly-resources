@@ -1,0 +1,1 @@
+- Le montant et l'état du paiement des séances hors séjour s'affichent dans « Nouvelles réservations » du tableau de bord.
