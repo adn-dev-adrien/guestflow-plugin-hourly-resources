@@ -14,7 +14,7 @@ const { createDayEvents } = require('../dayEvents');
 const { answer } = fx.bookCovered({ resourceId: fx.newResource() });
 
 test('« Nouvelles réservations » — the origin, and the voucher as its own badge', () => {
-  const rows = createNewBookings(fx.db, { badgesOf: (id) => fx.bookings.findById(id).prepaid }).list({ since: '2000-01-01 00:00:00' }); // date-literal-ok: a lower bound, everything is after it
+  const rows = createNewBookings(fx.db, { bookingOf: (id) => fx.bookings.findById(id) }).list({ since: '2000-01-01 00:00:00' }); // date-literal-ok: a lower bound, everything is after it
   const row = rows.find((r) => r.to === `/passages/${answer.bookingId}`);
   assert.doesNotMatch(row.platformLabel, /Bon cadeau/);
   assert.match(row.prepaid[0].text, /^Bon cadeau · \d/);
