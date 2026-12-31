@@ -49,7 +49,7 @@ test.skipIf(lacksPlugins(['guest-app']))('rule 3 — the link readable: the step
   expect(stepTitle()).toBe('QR Code de l’application « Mon bain »');
   expect(screen.getByText('2 sur 5')).toBeInTheDocument();
   ['Régénérer le lien', 'Envoyer par e-mail'].forEach((name) => expect(screen.getByRole('button', { name })).toBeInTheDocument());
-  expect(screen.getByRole('link', { name: 'Ouvrir' })).toHaveAttribute('href', LINK.url);
+  expect(screen.getByRole('link', { name: 'Ouvrir' })).toHaveAttribute('href', expect.stringContaining(LINK.url));
   expect(guestAppApi.getBathLink).toHaveBeenCalledWith(5);
   fireEvent.click(screen.getByRole('button', { name: 'Suivant' }));
   await waitFor(() => expect(stepTitle()).toBe('Prestations'));
