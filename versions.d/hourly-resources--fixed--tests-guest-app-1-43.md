@@ -1,0 +1,1 @@
+- Contrôles automatiques ajustés à la version 1.43.0 de l'application clients ; rien ne change à l'usage.
