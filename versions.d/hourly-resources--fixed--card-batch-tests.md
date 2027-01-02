@@ -1,1 +1,0 @@
-- Contrôles automatiques ajustés au rapprochement des cartes sur place ; rien ne change à l'usage.
