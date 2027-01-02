@@ -1,7 +1,7 @@
 {
   "id": "hourly-resources",
   "name": "Ressources à l’heure",
-  "version": "1.52.2",
+  "version": "1.52.3",
   "description": "Louer un équipement par créneau : bain nordique, sauna.",
   "icon": "hot-tub",
   "group": "stay",
@@ -632,6 +632,10 @@
     ],
     "1.52.2": [
       "Contrôles automatiques ajustés à la version 1.43.0 de l'application clients ; rien ne change à l'usage.",
+      "Demande le SDK 2.102.0 de GuestFlow."
+    ],
+    "1.52.3": [
+      "Contrôles automatiques ajustés au rapprochement des cartes sur place ; rien ne change à l'usage.",
       "Demande le SDK 2.102.0 de GuestFlow."
     ]
   }
