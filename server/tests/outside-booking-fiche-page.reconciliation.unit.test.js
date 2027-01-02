@@ -17,7 +17,7 @@ const saleOfBooking = (id) => {
   const saleId = f.visits.saleIdOf(f.row(id));
   return salesOn().filter((sale) => String(sale.key).startsWith(`standalone:${saleId}`));
 };
-const stay = { reservationId: 1, ledgerKey: 'balance', label: 'Solde', channel: 'direct', platform: 'direct', expectedCents: 10000, grossCents: 10000, openCents: 10000, payoutRecorded: true, paid: true, expectedDate: DAY, dueDate: DAY, paidDate: DAY, reservation: { id: 1, lastName: 'Dupont', createdAt: DAY } };
+const stay = { reservationId: 1, ledgerKey: 'balance', label: 'Solde', channel: 'direct', platform: 'direct', expectedCents: 10000, grossCents: 10000, openCents: 10000, cardCents: 10000, payoutRecorded: true, paid: true, expectedDate: DAY, dueDate: DAY, paidDate: DAY, reservation: { id: 1, lastName: 'Dupont', createdAt: DAY } };
 const batch = (cents) => ({
   id: 't1', amountCents: cents, remainingCents: cents, currency: 'EUR', settledAt: `${DAY}T18:00:00.000Z`, counterpartyName: 'Paiements facturés', label: '', reference: `Paiements-En-Personne-${DAY.slice(8, 10)}-${DAY.slice(5, 7)}-${DAY.slice(0, 4)}`, note: '', operationType: '',
 });

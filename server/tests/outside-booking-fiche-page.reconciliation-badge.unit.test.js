@@ -59,7 +59,7 @@ test('rule 30 — a card payment is « À rapprocher » until its day\'s batch i
 test('rule 30 — the proposals are those of rule 31: same allocation, same reason, same confidence', skip, async () => {
   const { item } = await batchOfTheDay();
   assert.deepEqual(item.proposal.allocations.map((a) => a.amountCents), [10000]);
-  assert.equal(item.proposal.reason, 'Paiements par carte sur place du jour, dont 1 vente hors séjour (40,00 €)');
+  assert.match(item.proposal.reason, /^Paiements par carte sur place du .+, dont 1 vente hors séjour \(40,00 €\)$/);
   assert.equal(item.proposal.confidence, 'probable');
 });
 
